@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - webapp
-      - fastapibuild
 
 jobs:
   push_to_gitlab:
