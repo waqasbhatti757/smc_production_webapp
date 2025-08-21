@@ -733,12 +733,27 @@
 });
 
     const userResult = await userResponse.json();
-    if (userResult.already_exists === true && value !== window.user_info.username) {
-    toastr.error("Username already exists. Please choose another.", "Already Taken");
-    toggleSubmitButton(1);
-    markInputInvalid();
-    return;
-}
+    console.log(window.user_info.username);
+    const currentUrl = window.location.href;
+    if (userResult.already_exists === true) {
+        if (currentUrl.includes("create_user")) {
+            // Condition when creating a user
+            if (value === window.user_info.username) {
+                toastr.error("Username already exists. Please choose another.", "Already Taken");
+                toggleSubmitButton(1);
+                markInputInvalid();
+                return;
+            }
+        } else {
+            // Condition when updating/editing a user
+            if (value !== user_info.username) {
+                toastr.error("Username already exists. Please choose another.", "Already Taken");
+                toggleSubmitButton(1);
+                markInputInvalid();
+                return;
+            }
+        }
+    }
 
     toastr.success("Username is available and valid!", "Success");
     toggleSubmitButton(0);
@@ -863,12 +878,24 @@
 });
 
     const existsResult = await existsResponse.json();
-
-    if (existsResult.already_exists === true && value !== window.user_info.email) {
-    toastr.error("This email is already registered.", "Already In Use");
-    markInputInvalid();
-    return;
-}
+    const currentUrl = window.location.href;
+    if (existsResult.already_exists === true) {
+        if (currentUrl.includes("create_user")) {
+            // Condition when creating a user
+            if (value === window.user_info.email) {
+                toastr.error("This email is already registered.", "Already In Use");
+                markInputInvalid();
+                return;
+            }
+        } else {
+            // Condition when updating/editing a user
+            if (value !== user_info.email) {
+                toastr.error("This email is already registered.", "Already In Use");
+                markInputInvalid();
+                return;
+            }
+        }
+    }
 
     toastr.success("Email is valid and available!", "Success");
 
