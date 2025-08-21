@@ -22,5 +22,5 @@ jobs:
           git config --global user.email "noreply@github.com"
 
           git remote add gitlab https://oauth2:${GITLAB_TOKEN}@gitlab.com/smc_webapp_team/smc_web_app.git
-          git push --all gitlab webapp
+          git push --all gitlab
           git push --tags gitlab
