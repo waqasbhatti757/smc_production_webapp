@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - webapp
-      - fastapibuild
 
 jobs:
   push_to_gitlab:
@@ -24,4 +23,3 @@ jobs:
 
           git remote add gitlab https://oauth2:${GITLAB_TOKEN}@gitlab.com/smc_webapp_team/smc_web_app.git
           git push --force gitlab webapp
-          git push --force gitlab fastapibuild
