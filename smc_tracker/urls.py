@@ -22,11 +22,10 @@ from django.contrib.auth.urls import views as auth_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-
     path('dashboard/', include('dashboard.urls')),
     path('accounts/', include('accounts.urls')),
     path('usermanagement/', include('usermanagement.urls')),
-    # path('campaign_data/', include('campaign_data.urls')),
+    path('campaign_data/', include('campaign_data.urls')),
     # path('zerodose-data/', include('zerodose_data.urls')),
     path('campaign_planning/', include('campaign_planning.urls')),
     # path('user-planning/', include('user_planning.urls')),

@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'dashboard',
     'usermanagement',
     'campaign_planning',
+    'campaign_data',
 ]
 
 MIDDLEWARE = [

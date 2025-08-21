@@ -371,19 +371,25 @@
                                 class="fa fa-caret-down"></i></a>
                         <ul class="dropdown-menu">
                             <li class="{% if request.resolver_match.url_name == 'index' %}active{% endif %}">
-                                <a href="#">Add SMC Form</a>
+                                <a href="{% url 'campaign_data:add_campaign_data' %}">Add SMC Form</a>
                             </li>
 
                             {% if user_info.usertype|in_list:"1, 2, 3, 4, 5, 6, 7, 8, 9" %}
                             <li class="{% if request.resolver_match.url_name == 'editsheet' %}active{% endif %}">
-                                <a href="#">Edit SMC Form</a>
+                                <a href="{% url 'campaign_data:edit_campaign_data' %}">Edit SMC Form</a>
                             </li>
                             <li class="{% if request.resolver_match.url_name == 'sheetfollowup' %}active{% endif %}
                        {% if smc_recorded == 0 %} d-none hide{% endif %}">
-                                <a href="#">SMC Form Follow Up</a>
+                                <a href="{% url 'campaign_data:smc_follow_up' %}">SMC Form Follow Up</a>
                             </li>
                             <li class="{% if request.resolver_match.url_name == 'listing' %}active{% endif %}">
-                                <a href="#">SMC Form Lists</a>
+                                <a href="{% url 'campaign_data:read_campaign_data' %}">SMC Form Lists</a>
+                            </li>
+                            <li class="{% if request.resolver_match.url_name == 'form2b' %}active{% endif %}">
+                                <a href="{% url 'campaign_data:reports_smc' %}">SMC Linelist Report</a>
+                            </li>
+                            <li class="{% if request.resolver_match.url_name == 'form2b' %}active{% endif %}">
+                                <a href="{% url 'campaign_data:report_new_pmc' %}">Report New PMC</a>
                             </li>
 
                             {% if user_info.usertype|in_list:"5" %}
