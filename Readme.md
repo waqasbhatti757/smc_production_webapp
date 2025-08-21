@@ -1,4 +1,4 @@
-#### Waqas Bhatti
+#### Waqas
 ---
 
 # **Still Missed Children - Web Application**
