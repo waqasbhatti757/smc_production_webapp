@@ -25,7 +25,6 @@ jobs:
 
           # Force push selected branches
           git push --force gitlab webapp
-          git push --force gitlab fastapibuild
 
           # Force push tags
           git push --force --tags gitlab
