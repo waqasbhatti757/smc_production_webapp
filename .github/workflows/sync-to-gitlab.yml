@@ -15,7 +15,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Push to GitLab (Web App)
+      - name: Push to GitLab (Force Sync)
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
         run: |
@@ -23,5 +23,10 @@ jobs:
           git config --global user.email "noreply@github.com"
 
           git remote add gitlab https://oauth2:${GITLAB_TOKEN}@gitlab.com/smc_webapp_team/smc_web_app.git
-          git push --all gitlab
-          git push --tags gitlab
+
+          # Force push selected branches
+          git push --force gitlab webapp
+          git push --force gitlab fastapibuild
+
+          # Force push tags
+          git push --force --tags gitlab
