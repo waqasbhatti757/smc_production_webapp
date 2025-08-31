@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure--kilt#_4266n_u=3m@^lvtmhtxix$ws^l9s+e&a$-24jg%$+fi
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['192.168.2.232','192.168.1.107']
+ALLOWED_HOSTS = ['192.168.2.232','192.168.1.105']
 
 
 # Application definition
